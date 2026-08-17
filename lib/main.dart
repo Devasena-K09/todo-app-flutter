@@ -16,10 +16,27 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class TodoScreen extends StatelessWidget {
-  TodoScreen({super.key});
+class TodoScreen extends StatefulWidget {
+  const TodoScreen({super.key});
 
+  @override
+  State<TodoScreen> createState() => _TodoScreenState();
+}
+
+class _TodoScreenState extends State<TodoScreen> {
   final TextEditingController controller = TextEditingController();
+
+  List<String> tasks = [];
+
+  void addTask() {
+    if (controller.text.isNotEmpty) {
+      setState(() {
+        tasks.add(controller.text);
+      });
+
+      controller.clear();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,20 +55,40 @@ class TodoScreen extends StatelessWidget {
                 border: OutlineInputBorder(),
               ),
             ),
+
             const SizedBox(height: 20),
-            const Expanded(
-              child: Center(
+
+            Expanded(
+              child: tasks.isEmpty
+                  ? const Center(
                 child: Text(
                   "No Tasks Yet",
                   style: TextStyle(fontSize: 20),
                 ),
+              )
+                  : ListView.builder(
+                itemCount: tasks.length,
+                itemBuilder: (context, index) {
+                  return ListTile(
+                    title: Text(tasks[index]),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.delete),
+                      onPressed: () {
+                        setState(() {
+                          tasks.removeAt(index);
+                        });
+                      },
+                    ),
+                  );
+                },
               ),
             ),
           ],
         ),
       ),
+
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: addTask,
         child: const Icon(Icons.add),
       ),
     );
