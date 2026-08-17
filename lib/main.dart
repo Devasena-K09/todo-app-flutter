@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   runApp(const MyApp());
@@ -27,11 +28,29 @@ class _TodoScreenState extends State<TodoScreen> {
   final TextEditingController controller = TextEditingController();
 
   List<String> tasks = [];
+  Future<void> saveTasks() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('tasks', tasks);
+  }
 
+  Future<void> loadTasks() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    setState(() {
+      tasks = prefs.getStringList('tasks') ?? [];
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    loadTasks();
+  }
   void addTask() {
     if (controller.text.isNotEmpty) {
       setState(() {
         tasks.add(controller.text);
+        saveTasks();
       });
 
       controller.clear();
@@ -76,6 +95,7 @@ class _TodoScreenState extends State<TodoScreen> {
                       onPressed: () {
                         setState(() {
                           tasks.removeAt(index);
+                          saveTasks();
                         });
                       },
                     ),
