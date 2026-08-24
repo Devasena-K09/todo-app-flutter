@@ -1,16 +1,30 @@
-# todo_app
+# Flutter Todo App
 
-A new Flutter project.
+A modern Todo App built using Flutter.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Add Tasks
+- Edit Tasks
+- Delete Tasks
+- Search Tasks
+- Dark Mode
+- Task Categories
+- Due Dates
+- Progress Tracking
+- Local Storage using SharedPreferences
 
-A few resources to get you started if this is your first Flutter project:
+## Tech Stack
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Flutter
+- Dart
+- SharedPreferences
+- Material UI
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Screenshots
+
+(Add screenshots here)
+
+## Author
+
+Devasena K
